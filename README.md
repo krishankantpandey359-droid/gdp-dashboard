@@ -81,4 +81,4 @@ Python, pandas, Streamlit and pytest.
 
 ## Latest GitHub Actions validation
 
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45798717179](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/runs/45798717179). This confirms the configured automated checks, not every manual or deployment feature.
+Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46621499468](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/runs/46621499468). This confirms the configured automated checks for that commit, not every manual or deployment feature.
