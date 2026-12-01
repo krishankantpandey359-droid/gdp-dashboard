@@ -140,3 +140,17 @@ def test_nominal_change_percent_calculates_endpoint_change(start, end, expected)
 )
 def test_nominal_change_percent_returns_none_when_undefined(start, end):
     assert nominal_change_percent(start, end) is None
+
+
+def test_headers_that_duplicate_after_whitespace_trimming_are_rejected(tmp_path):
+    source = tmp_path / "duplicate_headers.csv"
+    years = {str(year): [float(year)] for year in range(1960, 2023)}
+    frame = pd.DataFrame({
+        "Country Name": ["Alpha"],
+        " Country Name ": ["Conflicting alias"],
+        "Country Code": ["AAA"],
+        **years,
+    })
+    frame.to_csv(source, index=False)
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_gdp_data(source)
