@@ -12,6 +12,11 @@ def _read_source_csv(path):
     """Read CSV and safely discard only completely empty export columns."""
     raw = pd.read_csv(path)
     raw.columns = [str(column).strip() for column in raw.columns]
+    if raw.columns.has_duplicates:
+        duplicates = raw.columns[raw.columns.duplicated()].unique().tolist()
+        raise ValueError(
+            f"GDP dataset contains duplicate column names after trimming whitespace: {duplicates}"
+        )
 
     blank_names = [column for column in raw.columns if not column]
     unnamed_columns = [
