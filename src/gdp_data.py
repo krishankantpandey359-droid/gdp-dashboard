@@ -1,4 +1,5 @@
 from pathlib import Path
+import csv
 
 import numpy as np
 import pandas as pd
@@ -10,6 +11,19 @@ IDENTITY_COLUMNS = ["Country Name", "Country Code"]
 
 def _read_source_csv(path):
     """Read CSV and safely discard only completely empty export columns."""
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
+        source_header = next(csv.reader(handle), [])
+    normalized_header = [str(column).strip() for column in source_header]
+    nonblank_header = [column for column in normalized_header if column]
+    if len(nonblank_header) != len(set(nonblank_header)):
+        duplicates = sorted({
+            column for column in nonblank_header
+            if nonblank_header.count(column) > 1
+        })
+        raise ValueError(
+            f"GDP dataset contains duplicate column names after trimming whitespace: {duplicates}"
+        )
+
     raw = pd.read_csv(path)
     raw.columns = [str(column).strip() for column in raw.columns]
     if raw.columns.has_duplicates:
