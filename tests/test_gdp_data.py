@@ -154,3 +154,14 @@ def test_headers_that_duplicate_after_whitespace_trimming_are_rejected(tmp_path)
     frame.to_csv(source, index=False)
     with pytest.raises(ValueError, match="duplicate column names after trimming"):
         load_gdp_data(source)
+
+
+def test_exact_duplicate_raw_csv_headers_are_rejected_before_pandas_mangling(tmp_path):
+    source = tmp_path / "exact_duplicate_headers.csv"
+    years = [str(year) for year in range(1960, 2023)]
+    years[1] = years[0]
+    header = ["Country Name", "Country Code", *years]
+    row = ["Alpha", "AAA", *[str(year) for year in range(1960, 2023)]]
+    source.write_text(",".join(header) + "\\n" + ",".join(row) + "\\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_gdp_data(source)
