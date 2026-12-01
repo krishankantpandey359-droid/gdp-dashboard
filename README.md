@@ -1,5 +1,10 @@
 # World GDP Dashboard
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/workflows/gdp-dashboard-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/workflows/gdp-dashboard-checks.yml)
+
+
 An interactive Streamlit dashboard for exploring annual GDP observations from the World Bank's World Development Indicators (WDI).
 
 ## Features
@@ -78,7 +83,3 @@ Open the local Streamlit URL printed in the terminal.
 ## Technology
 
 Python, pandas, Streamlit and pytest.
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46621499468](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/runs/46621499468). This confirms the configured automated checks for that commit, not every manual or deployment feature.
