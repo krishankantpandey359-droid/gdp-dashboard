@@ -53,12 +53,17 @@ from_year, to_year = st.slider(
 countries = gdp_df['Country Code'].unique()
 
 if not len(countries):
-    st.warning("Select at least one country")
+    st.error("The GDP dataset does not contain any country codes.")
+    st.stop()
 
 selected_countries = st.multiselect(
     'Which countries would you like to view?',
     countries,
     ['DEU', 'FRA', 'GBR', 'BRA', 'MEX', 'JPN'])
+
+if not selected_countries:
+    st.warning("Select at least one country to display GDP data.")
+    st.stop()
 
 ''
 ''
