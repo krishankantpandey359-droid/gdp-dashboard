@@ -83,3 +83,8 @@ Open the local Streamlit URL printed in the terminal.
 ## Technology
 
 Python, pandas, Streamlit and pytest.
+
+
+## Latest GitHub Actions validation
+
+Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #46626377894](https://github.com/krishankantpandey359-droid/gdp-dashboard/actions/runs/46626377894). This confirms the configured automated checks for that commit, not every manual or deployment feature.
