@@ -44,7 +44,7 @@ The World Bank's default data terms are CC BY 4.0 unless indicator or dataset me
 
 ### Snapshot limitation
 
-The original download date and exact vintage of the bundled CSV are not recorded. The final year, 2022, is the coverage end date, not evidence of the date when the file was downloaded. This is explicitly recorded as unknown in `data/metadata.json`. The CSV is not silently refreshed or overwritten by this documentation change.
+The original download date and exact vintage of the bundled CSV are not recorded. The final year, 2022, is the coverage end date, not evidence of the date when the file was downloaded. This is explicitly recorded as unknown in `data/metadata.json`. The current bundled file is fingerprinted there with a SHA-256 checksum and Git blob identifier. These hashes identify the committed bytes, not the date or source vintage. The CSV is not silently refreshed or overwritten by this documentation change.
 
 ## Validation and transformation
 
