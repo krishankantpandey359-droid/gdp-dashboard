@@ -22,7 +22,8 @@
   "dataset_retrieved_date_note": "The original download/retrieval date remains unknown. The SHA-256 below fingerprints the current bundled file only; it does not identify the original World Bank data vintage.",
   "snapshot_note": "This metadata identifies the indicator and provider, but does not prove the exact World Bank data vintage used to construct the bundled CSV.",
   "attribution": "The World Bank: World Development Indicators, indicator NY.GDP.MKTP.CD (GDP, current US$).",
-  "bundled_csv_sha256": "5844a74563049b86bc7316fd30a39cedfc827f10d65f20372cc390383c19c39c",
-  "bundled_csv_sha256_scope": "Exact byte content of data/gdp_data.csv in the repository snapshot.",
-  "bundled_csv_git_blob_sha": "c576adae1460f1998ccc62c67e4a29257dde0f54"
+  "bundled_csv_sha256": "4110907d9b614cf1cc78d81846ba74938ef8588847717b4a5628eb04ac1ad568",
+  "bundled_csv_sha256_scope": "SHA-256 of the exact 270,223 bytes stored as data/gdp_data.csv in this repository snapshot.",
+  "bundled_csv_git_blob_sha": "c576adae1460f1998ccc62c67e4a29257dde0f54",
+  "bundled_csv_size_bytes": 270223
 }
