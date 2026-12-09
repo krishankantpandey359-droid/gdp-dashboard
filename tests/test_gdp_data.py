@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+import json
 import sys
 
 import pandas as pd
@@ -154,3 +156,14 @@ def test_headers_that_duplicate_after_whitespace_trimming_are_rejected(tmp_path)
     frame.to_csv(source, index=False)
     with pytest.raises(ValueError, match="duplicate column names after trimming"):
         load_gdp_data(source)
+
+
+def test_snapshot_metadata_hash_matches_bundled_csv():
+    csv_path = ROOT / "data" / "gdp_data.csv"
+    metadata_path = ROOT / "data" / "metadata.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+    actual_hash = hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    assert metadata["bundled_csv_sha256"] == actual_hash
+    assert metadata["bundled_csv_sha256_scope"].startswith("Exact byte content")
+    assert metadata["dataset_retrieved_date"] is None
