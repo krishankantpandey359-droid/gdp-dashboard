@@ -19,7 +19,11 @@
   "terms_url": "https://data.worldbank.org/summary-terms-of-use",
   "default_license_note": "World Bank datasets are generally provided under CC BY 4.0 unless the dataset or indicator metadata specifies otherwise. Check source-specific restrictions before redistribution.",
   "dataset_retrieved_date": null,
-  "dataset_retrieved_date_note": "The original download/retrieval date of the bundled CSV is not recorded in the repository. Do not infer it from the final data year (2022).",
+  "dataset_retrieved_date_note": "The original download/retrieval date remains unknown. The SHA-256 below fingerprints the current bundled file only; it does not identify the original World Bank data vintage.",
   "snapshot_note": "This metadata identifies the indicator and provider, but does not prove the exact World Bank data vintage used to construct the bundled CSV.",
-  "attribution": "The World Bank: World Development Indicators, indicator NY.GDP.MKTP.CD (GDP, current US$)."
+  "attribution": "The World Bank: World Development Indicators, indicator NY.GDP.MKTP.CD (GDP, current US$).",
+  "bundled_csv_sha256": "4110907d9b614cf1cc78d81846ba74938ef8588847717b4a5628eb04ac1ad568",
+  "bundled_csv_sha256_scope": "Exact byte content of the 270,223-byte data/gdp_data.csv file in this repository snapshot.",
+  "bundled_csv_git_blob_sha": "c576adae1460f1998ccc62c67e4a29257dde0f54",
+  "bundled_csv_size_bytes": 270223
 }
